@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des réalisateurs{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    {% if director is defined %}
+        <h1>{{ director.firstName }} {{ director.lastName }}</h1>
+    {% else %}
+        <h1>Tous les réalisateurs</h1>
+    {% endif %}
+    <ul>
+        {% for director in directors %}
+            <li>
+                <a href="{{ path('app_detail_director', {id: director.id}) }}">{{ director.firstName }} {{ director.lastName }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ path('app_director_nouveau') }}" class="btn btn-primary">Ajouter un réalisateur</a>
+</div>
+{% endblock %}
