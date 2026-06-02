@@ -22,7 +22,28 @@ final class MoviesController extends AbstractController
             'movies' => $movies,
         ]);
     }
-    #[Route('/movies/detail/{id}', name: 'app_detail_movies')]
+
+    #[Route('/movies/nouveau', name: 'app_movies_nouveau')]
+        public function nouveau(Request $request, EntityManagerInterface $em): Response
+        {
+            $movie = new Movie();
+            $form = $this->createForm(MovieType::class, $movie);
+
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                $em->persist($movie);
+                $em->flush();
+                return $this->redirectToRoute('app_movies');
+            }
+
+            return $this->render('movies/nouveau.html.twig', [
+                'controller_name' => 'MoviesController',
+                'form' => $form->createView(),
+            ]);
+        }
+
+    #[Route('/movies/{id}', name: 'app_detail_movies')]
     public function show(int $id, MovieRepository $movieRepository): Response
     {
         $movie = $movieRepository->find($id);
@@ -35,23 +56,5 @@ final class MoviesController extends AbstractController
             'movie' => $movie,
         ]);
     }
-    #[Route('/movies/nouveau', name: 'app_movies_nouveau')]
-    public function nouveau(Request $request, EntityManagerInterface $em): Response
-    {
-        $movie = new Movie();
-        $form = $this->createForm(MovieType::class, $movie);
-
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $em->persist($movie);
-            $em->flush();
-            return $this->redirectToRoute('app_movies');
-        }
-
-        return $this->render('movies/nouveau.html.twig', [
-            'controller_name' => 'MoviesController',
-            'form' => $form->createView(),
-        ]);
-    }
+    
 }

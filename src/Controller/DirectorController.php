@@ -23,20 +23,6 @@ final class DirectorController extends AbstractController
         ]);
     }
 
-    #[Route('/directors/{id}', name: 'app_detail_director')]
-    public function show(int $id, DirectorRepository $directorRepository): Response
-    {
-        $director = $directorRepository->find($id);
-
-        if(!$director){
-            throw $this->createNotFoundException('Le directeur n\'existe pas');
-        }
-
-        return $this->render('director/detail.html.twig', [
-            'director' => $director,
-        ]);
-    }
-
     #[Route('/director/nouveau', name: 'app_director_nouveau')]
     public function nouveau(Request $request, EntityManagerInterface $em): Response
     {
@@ -57,4 +43,20 @@ final class DirectorController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/directors/{id}', name: 'app_detail_director')]
+    public function show(int $id, DirectorRepository $directorRepository): Response
+    {
+        $director = $directorRepository->find($id);
+
+        if(!$director){
+            throw $this->createNotFoundException('Le directeur n\'existe pas');
+        }
+
+        return $this->render('director/detail.html.twig', [
+            'director' => $director,
+        ]);
+    }
+
+    
 }
